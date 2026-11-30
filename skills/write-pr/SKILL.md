@@ -13,6 +13,19 @@ Use the user-provided context as the source material for the PR body.
 
 If the there's no context or context is not enough to write a specific PR body, inspect the current branch diff, recent commits, issue links, and relevant files before drafting. Do not invent details.
 
+## Repository template
+
+When the repository has `.github/pull_request_template.md`, read it before you draft. The template owns the sections and the fields. A merge script can parse them, so follow these rules:
+
+- Keep every heading of the template, in its order. Do not add headings.
+- Write each `Key: value` line at the start of a line. Use no bold, no backticks and no list marker on the key.
+- When the template shows alternatives (`a | b | c`), write exactly one of them. Replace each placeholder with a real value.
+- Remove every HTML comment. Follow the guidance in each comment before you remove it.
+- When a field has no value, write the value that its guidance gives for that case, for example `nothing`. Never leave a field empty or delete it.
+- Do not add the Required or Optional sections below. Put the summary bullets in the template's Summary section and the reason in its Why section.
+
+When there is no template, use the Required and Optional sections below. The Do not include and Style rules sections apply in both cases.
+
 ## Required sections
 
 - `## Summary`
