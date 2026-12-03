@@ -1,0 +1,5 @@
+interface:
+  display_name: "Voice Replies"
+  short_description: "Spoken replies from local Kokoro TTS for the rest of the conversation"
+policy:
+  allow_implicit_invocation: false
