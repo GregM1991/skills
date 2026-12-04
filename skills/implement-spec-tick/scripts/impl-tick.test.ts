@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { bunRunner, main, type Runner } from "./impl-tick";
+import { bunRunner, main, mergeMessage, type Runner } from "./impl-tick";
 
 // Every test uses a throwaway repository in its own temporary directory.
 let sandbox: string;
@@ -110,7 +110,7 @@ describe("full run", () => {
 		expect(merged.code).toBe(0);
 		expect(merged.output).toMatchObject({ merged: true, method: "commit-tree" });
 		expect(await sh(repo, "show", "feat/x:schema.txt")).toBe("schema");
-		expect(await sh(repo, "log", "-1", "--format=%B", "feat/x")).toContain("Impl-Tick-Ticket: 01");
+		expect(await sh(repo, "log", "-1", "--format=%B", "feat/x")).toBe("Merge ticket 01 into feat/x\n\nTicket 01: Schema\n\nImpl-Tick-Ticket: 01");
 		const actions = merged.output.next.map((n: any) => `${n.action}:${n.ticket ?? n.tickets}`);
 		expect(actions).toEqual(["start:02", "cleanup:01"]);
 
@@ -124,6 +124,7 @@ describe("full run", () => {
 		await commitIn(second.output.worktree, "api.txt", "api\n");
 		const viaWorktree = await cli(["merge", "02"]);
 		expect(viaWorktree.output).toMatchObject({ merged: true, method: "merge-in-worktree" });
+		expect(await sh(repo, "log", "-1", "--format=%B", "feat/x")).toBe("Merge ticket 02 into feat/x\n\nTicket 02: API\n\nImpl-Tick-Ticket: 02");
 
 		const third = await cli(["start", "03"]);
 		await commitIn(third.output.worktree, "ui.txt", "ui\n");
@@ -155,6 +156,40 @@ describe("full run", () => {
 
 		await sh(two.output.worktree, "commit", "-q", "-am", "more");
 		expect((await cli(["merge", "02"])).code).toBe(0);
+	});
+});
+
+describe("merge message", () => {
+	// commitlint's default merge ignore, copied from @commitlint/is-ignored 20.5.0 (lib/defaults.js).
+	// It skips the whole message, so @commitlint/config-conventional rules never check it.
+	const commitlintMergeIgnore = /^((Merge pull request)|(Merge (.*?) into (.*?)|(Merge branch (.*?)))(?:\r?\n)*$)/m;
+	// Lines that a commit parser reads as the start of a footer.
+	const footerLike = /^(#\d|BREAKING[ -]CHANGE|[\w-]+: |[\w-]+ #)/;
+
+	test("a title with issue references stays in one body line behind the ticket prefix", () => {
+		const paragraphs = mergeMessage({ id: "2502", title: "#123 follow-up:\n  BREAKING CHANGE fixes #45" }, "feat/spec-2500");
+		expect(paragraphs).toEqual([
+			"Merge ticket 2502 into feat/spec-2500",
+			"Ticket 2502: #123 follow-up: BREAKING CHANGE fixes #45",
+			"Impl-Tick-Ticket: 2502",
+		]);
+		const message = paragraphs.join("\n\n");
+		expect(commitlintMergeIgnore.test(message)).toBe(true);
+		const body = paragraphs[1].split("\n");
+		expect(body.filter((line) => footerLike.test(line))).toEqual([]);
+	});
+
+	test("a ticket merge with a #123 title writes the commitlint-ignored subject", async () => {
+		await ticketFile("01-schema.md", "#123 Schema fixes #45.", "None");
+		await sh(repo, "branch", "feat/x");
+		const started = await cli(["start", "01"]);
+		await commitIn(started.output.worktree, "schema.txt", "schema\n");
+		const dry = await cli(["merge", "01", "--dry-run"]);
+		expect(dry.output).toMatchObject({ subject: "Merge ticket 01 into feat/x" });
+		expect((await cli(["merge", "01"])).code).toBe(0);
+		const message = await sh(repo, "log", "-1", "--format=%B", "feat/x");
+		expect(message).toBe("Merge ticket 01 into feat/x\n\nTicket 01: #123 Schema fixes #45.\n\nImpl-Tick-Ticket: 01");
+		expect(commitlintMergeIgnore.test(message)).toBe(true);
 	});
 });
 

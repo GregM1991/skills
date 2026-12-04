@@ -18,6 +18,10 @@ The tick finds each state from the tracker and from git. It keeps no state file.
 - **ready**: every blocker is merged or closed.
 - **blocked**: a blocker is open, or a local "Blocked by" line names no known ticket.
 
+## Merge commit message
+
+`merge` writes the subject `Merge ticket <id> into <integration>`, the body line `Ticket <id>: <title>` and the `Impl-Tick-Ticket: <id>` trailer. The default ignores of commitlint skip a `Merge <x> into <y>` subject, so a repository that lints PR commits with `@commitlint/config-conventional` accepts these merges with no config change. The fixed `Ticket <id>:` prefix keeps the title off the start of a line, so a title that starts with `#<number>` cannot start a footer.
+
 A GitHub spec reads its native sub-issues and their blockers through the `github-issue-reader` skill. That skill must be installed next to this one, or `ISSUE_READER_SKILL` must name its directory. A local spec is a directory of `NN-slug.md` ticket files, as `to-tickets` writes them.
 
 ## Maintain
