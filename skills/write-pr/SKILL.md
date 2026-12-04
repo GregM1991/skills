@@ -51,7 +51,6 @@ When there is no template, use the Required and Optional sections below. The Do 
 ## Style rules
 
 - Be succinct and clear. Shorter is better
-- Write in ASD-STE100 Simplified Technical English
 - Load and follow the available skills before drafting:
   - `writing-style`
   - `unslop`
