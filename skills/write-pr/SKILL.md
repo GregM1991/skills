@@ -31,6 +31,7 @@ When there is no template, use the Required and Optional sections below. The Do 
 - `## Summary`
   - A high level overview of the actual code changes with the general shape, functionality and how it addresses the ticket
   - A dot point list of the main code changes as 1-2 sentences per change
+  - Do NOT write implementation details, only the high level of the main points of what was changed.
 - `## Why this matters`
   - The reason why the code changes are necessary and what problem they solve
 
