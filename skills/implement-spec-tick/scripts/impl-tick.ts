@@ -31,6 +31,18 @@ export class ToolError extends Error {
 }
 
 export const TRAILER = "Impl-Tick-Ticket";
+/**
+ * The paragraphs of a ticket merge commit message: subject, title line and trailer.
+ * commitlint's default ignores skip a "Merge <x> into <y>" subject, so a repository that lints
+ * PR commits with @commitlint/config-conventional accepts the merge with no config change.
+ * The title sits behind a fixed "Ticket <id>:" prefix on one line, so no body line starts with
+ * "#<number>", "BREAKING CHANGE" or another token that a commit parser reads as a footer.
+ */
+export function mergeMessage(ticket: { id: string; title: string }, integration: string): string[] {
+	const title = ticket.title.replace(/\s+/g, " ").trim();
+	return [`Merge ticket ${ticket.id} into ${integration}`, title ? `Ticket ${ticket.id}: ${title}` : `Ticket ${ticket.id}`, `${TRAILER}: ${ticket.id}`];
+}
+
 const SCRIPT_PATH = path.resolve(import.meta.dir, "impl-tick.ts");
 const DEFAULT_READER_DIR = process.env.ISSUE_READER_SKILL ?? path.resolve(import.meta.dir, "../../github-issue-reader");
 
@@ -446,23 +458,24 @@ export async function merge(options: Options, run: Runner, id: string, dryRun: b
 		});
 	}
 	const branchTip = (await revParse(run, context.root, `refs/heads/${ticket.branch}`))!;
-	const subject = `Merge ticket ${ticket.id}: ${ticket.title}`;
-	const trailer = `${TRAILER}: ${ticket.id}`;
+	const paragraphs = mergeMessage(ticket, options.integration);
+	const subject = paragraphs[0];
+	const messageArgs = paragraphs.flatMap((paragraph) => ["-m", paragraph]);
 	const integrationWorktree = context.worktrees.find((entry) => entry.branch === options.integration)?.path;
 	const method = integrationWorktree ? "merge-in-worktree" : "commit-tree";
 	if (integrationWorktree && (await isDirty(run, integrationWorktree))) {
 		throw new ToolError(`The integration worktree ${integrationWorktree} has uncommitted changes.`, 2, { action: "clean-integration-worktree" });
 	}
-	if (dryRun) return { dryRun: true, ticket: ticket.id, branch: ticket.branch, integration: options.integration, method, worktree: integrationWorktree ?? null, subject };
+	if (dryRun) return { dryRun: true, ticket: ticket.id, branch: ticket.branch, integration: options.integration, method, worktree: integrationWorktree ?? null, subject, message: paragraphs.join("\n\n") };
 
 	if (integrationWorktree) {
 		// The branch contains the integration tip, so this merge has no conflicts.
-		await git(run, integrationWorktree, ["merge", "--no-ff", "-m", subject, "-m", trailer, ticket.branch]);
+		await git(run, integrationWorktree, ["merge", "--no-ff", ...messageArgs, ticket.branch]);
 	} else {
 		// The integration branch is not checked out. Since the ticket branch contains its tip,
 		// the merge result is the ticket tree with both tips as parents.
 		const tree = await git(run, context.root, ["rev-parse", `${branchTip}^{tree}`]);
-		const commit = await git(run, context.root, ["commit-tree", tree, "-p", integrationTip, "-p", branchTip, "-m", subject, "-m", trailer]);
+		const commit = await git(run, context.root, ["commit-tree", tree, "-p", integrationTip, "-p", branchTip, ...messageArgs]);
 		await git(run, context.root, ["update-ref", "-m", subject, `refs/heads/${options.integration}`, commit, integrationTip]);
 	}
 
