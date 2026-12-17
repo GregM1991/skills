@@ -215,7 +215,7 @@ fallow dead-code --format json --quiet --save-baseline fallow-baselines/dead-cod
 fallow dead-code --format json --quiet --baseline fallow-baselines/dead-code.json --fail-on-issues
 ```
 
-Commit the baseline file to your repo. When a fix removes a finding, its entry stays in the file until you prune it. `fallow baselines prune` removes the entries that match no current finding and never adds an entry, so it is safe to run after each fix. It reads the paths in `audit.deadCodeBaseline`, `audit.healthBaseline` and `audit.dupesBaseline`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
+Commit the baseline file to your repo. When a fix removes a finding or lowers a health finding severity, its entry stays in the file until you prune it. `fallow baselines prune` removes entries that match no current finding, tightens downgraded health severity buckets (reported in `tightened[]`), and never adds an entry, so it is safe to run after each fix. It reads the paths in `baselines.deadCode`, `baselines.health` and `baselines.dupes`. A prune runs in one mode and refuses a file saved in another mode, because the run cannot see the findings of that file. For a file saved with `--production` or `--include-entry-exports`, pass the same flag to the prune. When other configured baselines use a different mode, pass `--only <dead-code|health|dupes>` to select only the matching kinds. The refusal exits 2 and prints the command to use. Do not save the file again to clear a refusal without a review of its findings.
 
 ---
 
@@ -226,7 +226,7 @@ Each detection mode normalizes different syntax. Choose the mode that fits the c
 ```bash
 # strict: exact token match only
 fallow dupes --format json --quiet --mode strict
-# Catches: copy-pasted code with zero changes
+# Catches: identical duplicated code with zero changes
 
 # mild (default): syntax normalized
 fallow dupes --format json --quiet --mode mild
@@ -324,7 +324,7 @@ A next-line marker removes each clone instance that touches the next line. A clo
 
 Wrap the whole block or function in the range, not the line range that `fallow dupes` reports. The reported ranges of neighbor clones share border lines. Put each range marker on its own line: a marker after code on the same line has no effect and shows as `not_own_line`. Ranges support only `code-duplication`: `fallow dupes` reports a range marker with another kind, with no kind, an end with no start, a nested start, and a start with no end in `range_marker_problems`, and such a marker has no effect. A cut neighbor clone has new lines and content, so it can show as a new clone in a baseline gate and needs a new `ignoredClones` key. Save the baseline again after you add a range.
 
-This is separate from the dead code suppression tokens. See the full list of valid tokens in the [CLI Reference](cli-reference.md#inline-suppression-comments).
+This is separate from the dead code suppression tokens. See the full list of valid tokens in the [inline suppression reference](cli/inline-suppression.md).
 
 ---
 
@@ -362,7 +362,7 @@ The skip above applies only to generic `unused-class-member` detection. The dedi
 
 ## JSDoc Visibility Tags Keep Exports Alive
 
-Exports annotated with `/** @public */`, `/** @internal */`, `/** @beta */`, `/** @alpha */`, or `/** @api public */` are never reported as unused. This is designed for library authors whose exports are consumed by external projects not visible to fallow.
+By default, exports annotated with `/** @public */`, `/** @internal */`, `/** @beta */`, `/** @alpha */`, or `/** @api public */` are never reported as unused. This is designed for library authors whose exports are consumed by external projects not visible to fallow.
 
 ```typescript
 // NOT flagged: @public annotation
@@ -391,6 +391,16 @@ export const notProtected = () => {};
 ```
 
 Only `/** */` JSDoc block comments are recognized. Line comments (`// @public`) are ignored.
+
+The `keepExportTags` config key selects the tags that keep an export. The default is all four tags. When a project uses `@internal`, `@alpha` or `@beta` for code that no consumer outside the project uses (for example `/** @internal Exported for tests. */`), set the key to `["public"]`. fallow then checks those exports like untagged exports:
+
+```jsonc
+{
+  "keepExportTags": ["public"]
+}
+```
+
+`fallow dead-code --trace <file>:<export>` names the tag when a tag keeps an export with no consumer (`kept_by_tag` in JSON). When you remove an export that the strict setting reports, also remove its stale `@internal` comment.
 
 ---
 
@@ -548,6 +558,8 @@ In monorepos, shared library packages have exported APIs consumed by external co
   "publicPackages": ["@myorg/shared-lib", "@myorg/ui-kit"]
 }
 ```
+
+When a workspace package is not `"private": true`, has an `exports`, `main` or `module` field, and has findings on the exports or members of its entry, fallow adds a `public-package-candidate` entry to `workspace_diagnostics[]` that names the package. Read it as a question: if the project publishes the package, add it to `publicPackages`. If the package is internal, set `"private": true` in its `package.json`, or leave the findings as they are. The entry changes no finding and no gate.
 
 This is the correct solution for library false positives in monorepos. Only use JSDoc visibility tags (`/** @public */`, `/** @internal */`, etc.) for individual exports in application packages.
 

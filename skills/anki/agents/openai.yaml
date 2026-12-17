@@ -1,0 +1,6 @@
+interface:
+  display_name: "Anki"
+  short_description: "Change Anki through AnkiConnect and write flashcards"
+  default_prompt: "Use $anki to do the requested Anki or flashcard task."
+policy:
+  allow_implicit_invocation: true

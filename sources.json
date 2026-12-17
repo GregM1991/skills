@@ -5,7 +5,7 @@
   "sources": [
     {
       "id": "addyosmani-web-quality-skills",
-      "description": "Two skills from one repo: accessibility and core-web-vitals.",
+      "description": "One skill: accessibility.",
       "owner": "addyosmani",
       "repoName": "web-quality-skills",
       "url": "https://github.com/addyosmani/web-quality-skills",
@@ -13,7 +13,7 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
       "resolvedCommit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
       "mode": "explicit",
       "skills": [
@@ -22,15 +22,6 @@
           "paths": [
             {
               "from": "skills/accessibility",
-              "to": "."
-            }
-          ]
-        },
-        {
-          "name": "core-web-vitals",
-          "paths": [
-            {
-              "from": "skills/core-web-vitals",
               "to": "."
             }
           ]
@@ -47,8 +38,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "25b5d76f2843bce7be6c59a56d3461b162ad4ac9",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "d6336111ab1d60fc0db0dad31ab05731f973c47e",
       "mode": "explicit",
       "skills": [
         {
@@ -71,31 +62,6 @@
       ]
     },
     {
-      "id": "intellectronica-agent-skills",
-      "description": "One skill: anki-connect.",
-      "owner": "intellectronica",
-      "repoName": "agent-skills",
-      "url": "https://github.com/intellectronica/agent-skills",
-      "ref": "HEAD",
-      "licensePaths": [
-        "LICENSE.txt"
-      ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
-      "mode": "explicit",
-      "skills": [
-        {
-          "name": "anki-connect",
-          "paths": [
-            {
-              "from": "skills/anki-connect",
-              "to": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "davis7dotsh-better-context",
       "description": "One skill: btca-cli.",
       "owner": "davis7dotsh",
@@ -105,7 +71,7 @@
       "licensePaths": [
         "LICENSE.md"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
       "resolvedCommit": "864e5ba452566c318d60f75229882233b2a5c120",
       "mode": "explicit",
       "skills": [
@@ -130,8 +96,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "8baa1ca9d6e05f4950523a70ca7c497d7c5e0101",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "b3dfee7c09845cf42d0ddf6e3a5d66ea5b5e3d65",
       "mode": "explicit",
       "skills": [
         {
@@ -155,8 +121,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "57217cf86ba38148a57af9e90d14a4c049558330",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "aa68c188ed117887708f51c7cc051a837e2f955f",
       "mode": "explicit",
       "skills": [
         {
@@ -180,8 +146,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "e3f7ad851177ad61d699dfcb036a9337c5ba16f6",
       "mode": "explicit",
       "skills": [
         {
@@ -189,31 +155,6 @@
           "paths": [
             {
               "from": ".agents/skills/impeccable",
-              "to": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cursor-plugins",
-      "description": "One skill: pr-review-canvas.",
-      "owner": "cursor",
-      "repoName": "plugins",
-      "url": "https://github.com/cursor/plugins",
-      "ref": "HEAD",
-      "licensePaths": [
-        "cursor-team-kit/LICENSE"
-      ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "e58dd043600587dbaf58ba315e7f2b38373eeb43",
-      "mode": "explicit",
-      "skills": [
-        {
-          "name": "pr-review-canvas",
-          "paths": [
-            {
-              "from": "cursor-team-kit/skills/pr-review-canvas",
               "to": "."
             }
           ]
@@ -230,7 +171,7 @@
       "licensePaths": [
         "pstack/LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
       "resolvedCommit": "74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12",
       "mode": "explicit",
       "skills": [
@@ -255,8 +196,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
       "mode": "explicit",
       "skills": [
         {
@@ -280,8 +221,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "0d5fdd60da58153b07f6197d95664389a28e4cb5",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "8da18dacdb479943254a637e8597a75c5e1ac27b",
       "mode": "explicit",
       "skills": [
         {
@@ -305,8 +246,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "239644a57716e2d49b879520b627a39dc2df8a4c",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "a4ca37731ed80a3fbb2a57144c6417eef7239e79",
       "mode": "explicit",
       "skills": [
         {
@@ -339,8 +280,8 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
+      "resolvedCommit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
       "mode": "categories",
       "categoryRoot": "skills",
       "includeCategories": [
@@ -353,7 +294,19 @@
         "deprecated"
       ],
       "excludeSkills": [
-        "pr"
+        "claude-handoff",
+        "git-guardrails-claude-code",
+        "grill-me",
+        "loop-me",
+        "migrate-to-shoehorn",
+        "pr",
+        "scaffold-exercises",
+        "setup-pre-commit",
+        "to-questionnaire",
+        "wait-what",
+        "writing-beats",
+        "writing-fragments",
+        "writing-shape"
       ]
     },
     {
@@ -366,7 +319,7 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
       "resolvedCommit": "82d2921c52370f23f29086de81ccfb600939c037",
       "mode": "explicit",
       "skills": [
@@ -391,7 +344,7 @@
       "licensePaths": [
         "LICENSE"
       ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
+      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
       "resolvedCommit": "596f9fa3b44ae0e6d99ea2bc8b262492dd398983",
       "mode": "explicit",
       "skills": [
