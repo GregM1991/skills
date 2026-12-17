@@ -71,31 +71,6 @@
       ]
     },
     {
-      "id": "intellectronica-agent-skills",
-      "description": "One skill: anki-connect.",
-      "owner": "intellectronica",
-      "repoName": "agent-skills",
-      "url": "https://github.com/intellectronica/agent-skills",
-      "ref": "HEAD",
-      "licensePaths": [
-        "LICENSE.txt"
-      ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
-      "mode": "explicit",
-      "skills": [
-        {
-          "name": "anki-connect",
-          "paths": [
-            {
-              "from": "skills/anki-connect",
-              "to": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "davis7dotsh-better-context",
       "description": "One skill: btca-cli.",
       "owner": "davis7dotsh",

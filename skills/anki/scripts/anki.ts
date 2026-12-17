@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// anki: the deterministic half of the anki-connect skill.
+// anki: the deterministic half of the anki skill.
 // It builds AnkiConnect requests, checks every `error`, counts scope before a change,
 // sends a change as one `multi` batch, and verifies the change by reading it back.
 // The agent keeps the judgment: the confirmation wording and the card content.
