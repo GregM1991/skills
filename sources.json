@@ -212,31 +212,6 @@
       ]
     },
     {
-      "id": "nousresearch-hermes-agent",
-      "description": "One skill: youtube-content, nested under a media category in upstream.",
-      "owner": "NousResearch",
-      "repoName": "hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "ref": "HEAD",
-      "licensePaths": [
-        "LICENSE"
-      ],
-      "lastSyncedAt": "2026-12-17T00:55:20.683Z",
-      "resolvedCommit": "8da18dacdb479943254a637e8597a75c5e1ac27b",
-      "mode": "explicit",
-      "skills": [
-        {
-          "name": "youtube-content",
-          "paths": [
-            {
-              "from": "skills/media/youtube-content",
-              "to": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "coldteadotai-pr-lens",
       "description": "Two skills: pr-lens and eli5. Uses upstream's installable skill trees.",
       "owner": "coldteadotai",
