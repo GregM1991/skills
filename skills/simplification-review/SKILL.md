@@ -53,7 +53,7 @@ Build a complete changed-file inventory and map it to requirements and implement
 
 Use that map to find relevant skills in the available catalog and [Greg's skills repository](https://github.com/GregM1991/skills). Prefer an available local checkout; otherwise inspect the relevant files in the repository. Read selected `SKILL.md` files in full.
 
-For React changes, consider `review-react-codebase-red-flags` for maintainability, `improve-frontend-architecture` for module boundaries, `react-performance-guidelines` for state and update paths, and `build-react-codebase-guidelines` for implementation conventions.
+For React changes, consider `review-react-codebase-red-flags` for maintainability, `codebase-design` for module boundaries, `react-performance-guidelines` for state and update paths, and `build-react-codebase-guidelines` for implementation conventions.
 
 Default to at most four optional skills. Use fewer when they cover the review's questions. Read mandatory repository instructions and their required references regardless of this budget.
 

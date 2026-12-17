@@ -196,31 +196,6 @@
       ]
     },
     {
-      "id": "cursor-plugins",
-      "description": "One skill: pr-review-canvas.",
-      "owner": "cursor",
-      "repoName": "plugins",
-      "url": "https://github.com/cursor/plugins",
-      "ref": "HEAD",
-      "licensePaths": [
-        "cursor-team-kit/LICENSE"
-      ],
-      "lastSyncedAt": "2026-11-19T11:12:06.936Z",
-      "resolvedCommit": "e58dd043600587dbaf58ba315e7f2b38373eeb43",
-      "mode": "explicit",
-      "skills": [
-        {
-          "name": "pr-review-canvas",
-          "paths": [
-            {
-              "from": "cursor-team-kit/skills/pr-review-canvas",
-              "to": "."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "poteto-plugins",
       "description": "One skill: unslop.",
       "owner": "poteto",

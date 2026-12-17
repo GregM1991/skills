@@ -1,8 +1,0 @@
-{
-  "name": "pr-canvas-scripts",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "bun test scripts/pr-canvas.test.ts"
-  }
-}
