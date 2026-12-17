@@ -353,7 +353,11 @@
         "deprecated"
       ],
       "excludeSkills": [
-        "pr"
+        "pr",
+        "to-questionnaire",
+        "writing-beats",
+        "writing-fragments",
+        "writing-shape"
       ]
     },
     {

@@ -4,6 +4,10 @@
     {
       "type": "patch",
       "patch": "use-write-pr.patch"
+    },
+    {
+      "type": "patch",
+      "patch": "drop-to-questionnaire.patch"
     }
   ]
 }
