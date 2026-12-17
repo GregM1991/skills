@@ -5,7 +5,7 @@
   "sources": [
     {
       "id": "addyosmani-web-quality-skills",
-      "description": "Two skills from one repo: accessibility and core-web-vitals.",
+      "description": "One skill: accessibility.",
       "owner": "addyosmani",
       "repoName": "web-quality-skills",
       "url": "https://github.com/addyosmani/web-quality-skills",
@@ -22,15 +22,6 @@
           "paths": [
             {
               "from": "skills/accessibility",
-              "to": "."
-            }
-          ]
-        },
-        {
-          "name": "core-web-vitals",
-          "paths": [
-            {
-              "from": "skills/core-web-vitals",
               "to": "."
             }
           ]
@@ -303,8 +294,16 @@
         "deprecated"
       ],
       "excludeSkills": [
+        "claude-handoff",
+        "git-guardrails-claude-code",
+        "grill-me",
+        "loop-me",
+        "migrate-to-shoehorn",
         "pr",
+        "scaffold-exercises",
+        "setup-pre-commit",
         "to-questionnaire",
+        "wait-what",
         "writing-beats",
         "writing-fragments",
         "writing-shape"

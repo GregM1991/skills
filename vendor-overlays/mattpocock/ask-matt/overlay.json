@@ -7,7 +7,7 @@
     },
     {
       "type": "patch",
-      "patch": "drop-to-questionnaire.patch"
+      "patch": "drop-removed-skills.patch"
     }
   ]
 }
