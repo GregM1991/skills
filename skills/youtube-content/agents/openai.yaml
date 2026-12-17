@@ -1,0 +1,6 @@
+interface:
+  display_name: "YouTube content"
+  short_description: "Turn a YouTube transcript into a summary, chapters, a thread, a blog post or quotes"
+  default_prompt: "Use $youtube-content to get this video's transcript and write the requested output."
+policy:
+  allow_implicit_invocation: true
