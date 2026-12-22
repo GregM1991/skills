@@ -1,7 +1,7 @@
 ---
 name: wayfinder-stand-in
 description: Work one Wayfinder ticket or the whole frontier. Choose the model that answers for Greg on grilling tickets.
-argument-hint: "<map> [<ticket>] [--model <model>]"
+argument-hint: "<map> [<ticket>] [model <name> [in <effort>]]"
 disable-model-invocation: true
 ---
 
@@ -9,26 +9,26 @@ disable-model-invocation: true
 
 ## Invocation
 
-`/wayfinder-stand-in <map> [<ticket>] [--model <model>]`
+`/wayfinder-stand-in <map> [<ticket>] [model <name> [in <effort>]]`
 
-Use issue numbers or URLs for the map and ticket. The two options are independent.
+Use issue numbers or URLs for the map and ticket. Accept plain language for the stand-in model and reasoning effort. Default to the latest Opus and **medium** effort. Changing the model keeps medium effort unless Greg specifies another level.
 
-| Arguments | Scope | Stand-in |
-| --- | --- | --- |
-| `<map>` | Whole frontier | Latest Opus |
-| `<map> <ticket>` | Only that ticket | Latest Opus |
-| `<map> --model <model>` | Whole frontier | Requested model |
-| `<map> <ticket> --model <model>` | Only that ticket | Requested model |
+| Arguments | Scope | Stand-in | Effort |
+| --- | --- | --- | --- |
+| `<map>` | Whole frontier | Latest Opus | Medium |
+| `<map> <ticket> model Astra in medium` | One ticket | Astra | Medium |
+| `<map> using Astra` | Whole frontier | Astra | Medium |
+| `<map> <ticket> using Astra with high reasoning` | One ticket | Astra | High |
 
-Stop on missing values, extra tickets or unknown options. Never widen the scope on an input error.
+Also accept `--model <model>` and `--effort <level>` independently. Stop on conflicting settings, missing values, extra tickets or unknown options. Never widen the scope on an input error.
 
 ## Rules
 
 - Load `wayfinder` and follow "Work through the map", with the changes in this skill. This skill wins where the two disagree.
-- Load `wayfinder-scripts` for tracker commands. The skill consumes `--model`. Keep it out of tracker commands.
+- Load `wayfinder-scripts` for tracker commands. Keep model and effort instructions out of tracker commands.
 - On grilling tickets, grill a separate stand-in until you both agree. The agreed answers are the accepted answers. Research tickets need no stand-in.
-- Before claiming a grilling ticket or running the first tick, check the stand-in model. In T3 Code, call `orchestrator_capabilities` once. Match the requested model ID or unambiguous name, or select the latest Opus if omitted. If the choice is unavailable or ambiguous, report it and stop before claiming anything. Never substitute another model.
-- Use the selected model for every stand-in. In T3 Code, use the matching provider and `target.model` with `delegate_task` when delegation is required. Set `target.options.effort` to `"xhigh"` only when supported. For a native child, select the same model through the host's agent tool.
+- Before claiming a grilling ticket or running the first tick, check the stand-in model and effort. In T3 Code, call `orchestrator_capabilities` once. Match the requested model ID or unambiguous name case-insensitively, or select the latest Opus if omitted. If the model is unavailable or ambiguous, or an explicit effort is unsupported, report it and stop before claiming anything. Never substitute another model.
+- Use the selected model for every stand-in. In T3 Code, use the matching provider and `target.model` with `delegate_task` when delegation is required. Pass the selected effort in `target.options.effort` for T3 or `reasoning_effort` for a native child. If the model lacks medium and Greg omitted the effort, leave the setting unset and tell Greg that the provider default applies.
 - Find facts yourself, or with a fact finder. A stand-in decides. It does not do your legwork.
 - Skip the ELI5 overview. The final report replaces it.
 
@@ -37,7 +37,7 @@ Stop on missing values, extra tickets or unknown options. Never widen the scope 
 With a ticket argument, follow only these steps. Never run `tick`, even to resume a session. The one-ticket limit includes research.
 
 1. Read the map and run `frontier <map>`. Match the requested repository and issue number in `frontier`. If the ticket is absent or its type is not `grilling` or `research`, explain why and stop without writes.
-2. Check the model for grilling, then run `claim <ticket>` for that ticket alone. Stop if the claim fails.
+2. Check the model and effort for grilling, then run `claim <ticket>` for that ticket alone. Stop if the claim fails.
 3. Follow **Action: work** for this ticket alone. Skip reconciliation across tickets. Keep follow-up items in the report. Make no changes to other tickets.
 4. After resolution, link the ticket and summarize the decision or research findings in 2 or 3 sentences. Stop. Do not update the fog, create tickets, start a specification or take another ticket.
 
