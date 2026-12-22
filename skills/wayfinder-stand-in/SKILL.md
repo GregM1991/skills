@@ -1,23 +1,49 @@
 ---
 name: wayfinder-stand-in
-description: Work every frontier ticket of a Wayfinder map, with an Opus stand-in in place of Greg on each grilling ticket.
+description: Work one Wayfinder ticket or the whole frontier. Choose the model that answers for Greg on grilling tickets.
+argument-hint: "<map> [<ticket>] [model <name> [in <effort>]]"
 disable-model-invocation: true
 ---
 
 # Wayfinder stand-in
 
-Greg gives a Wayfinder map. You work its whole frontier in this session. On each grilling ticket, an Opus **stand-in** answers for Greg. You grill the stand-in in rounds until you agree. The agreed answers are the accepted answers.
+## Invocation
+
+`/wayfinder-stand-in <map> [<ticket>] [model <name> [in <effort>]]`
+
+Use issue numbers or URLs for the map and ticket. Accept plain language for the stand-in model and reasoning effort. Default to the latest Opus and **medium** effort. Changing the model keeps medium effort unless Greg specifies another level.
+
+| Arguments | Scope | Stand-in | Effort |
+| --- | --- | --- | --- |
+| `<map>` | Whole frontier | Latest Opus | Medium |
+| `<map> <ticket> model Astra in medium` | One ticket | Astra | Medium |
+| `<map> using Astra` | Whole frontier | Astra | Medium |
+| `<map> <ticket> using Astra with high reasoning` | One ticket | Astra | High |
+
+Also accept `--model <model>` and `--effort <level>` independently. Stop on conflicting settings, missing values, extra tickets or unknown options. Never widen the scope on an input error.
 
 ## Rules
 
 - Load `wayfinder` and follow "Work through the map", with the changes in this skill. This skill wins where the two disagree.
-- Load `wayfinder-scripts`. Its `tick` command does the tracker steps of this skill.
-- Work all frontier tickets in one session. This replaces the Wayfinder limit of one ticket per session.
-- In T3 Code, start each stand-in with `delegate_task`. Call `orchestrator_capabilities` once first and pick the latest Opus model.
+- Load `wayfinder-scripts` for tracker commands. Keep model and effort instructions out of tracker commands.
+- On grilling tickets, grill a separate stand-in until you both agree. The agreed answers are the accepted answers. Research tickets need no stand-in.
+- Before claiming a grilling ticket or running the first tick, check the stand-in model and effort. In T3 Code, call `orchestrator_capabilities` once. Match the requested model ID or unambiguous name case-insensitively, or select the latest Opus if omitted. If the model is unavailable or ambiguous, or an explicit effort is unsupported, report it and stop before claiming anything. Never substitute another model.
+- Use the selected model for every stand-in. In T3 Code, use the matching provider and `target.model` with `delegate_task` when delegation is required. Pass the selected effort in `target.options.effort` for T3 or `reasoning_effort` for a native child. If the model lacks medium and Greg omitted the effort, leave the setting unset and tell Greg that the provider default applies.
 - Find facts yourself, or with a fact finder. A stand-in decides. It does not do your legwork.
 - Skip the ELI5 overview. The final report replaces it.
 
-## The tick
+## One ticket
+
+With a ticket argument, follow only these steps. Never run `tick`, even to resume a session. The one-ticket limit includes research.
+
+1. Read the map and run `frontier <map>`. Match the requested repository and issue number in `frontier`. If the ticket is absent or its type is not `grilling` or `research`, explain why and stop without writes.
+2. Check the model and effort for grilling, then run `claim <ticket>` for that ticket alone. Stop if the claim fails.
+3. Follow **Action: work** for this ticket alone. Skip reconciliation across tickets. Keep follow-up items in the report. Make no changes to other tickets.
+4. After resolution, link the ticket and summarize the decision or research findings in 2 or 3 sentences. Stop. Do not update the fog, create tickets, start a specification or take another ticket.
+
+## Whole frontier
+
+Without a ticket argument, work the whole frontier in one session. This replaces the Wayfinder limit of one ticket per session.
 
 Run `tick <map>` from `wayfinder-scripts`. It claims every grilling and research ticket on the frontier, and leaves prototype and task tickets for Greg. Then it prints one `action`, the tickets for it, and the `next` command. Do the section below for that action. Then run `tick` again. Stop after the report.
 
@@ -25,20 +51,20 @@ The tick keeps the tickets it claimed in its state file. It does not work ticket
 
 ## Action: work
 
-`tickets` lists the open tickets that this session claimed, with their `type`.
+Use the single claimed ticket or the `tickets` list from the tick.
 
-1. **Research tickets.** Resolve each one as `wayfinder` tells.
+1. **Research tickets.** Use the research process from `wayfinder`. Record the findings once in step 6. Skip steps 2–5 for research.
 2. **Prepare round 1.** For each grilling ticket, load `grilling` and `domain-modeling`. Read the ticket, the resolution comments of closed tickets on the map, and the code the question reaches. Write round 1 in the `grilling` format. Give a recommendation for each question. Put the facts you found above the questions, with file and line references, so the stand-in can check them.
-3. **Start the stand-ins.** Start one stand-in for each grilling ticket. Use the target option `effort: "xhigh"`. Start stand-ins for independent tickets in parallel. Send the brief below, then the ticket context and round 1.
-4. **Grill to agreement.** Read each reply. When a fact correction changes a decision, check it in the code. Accept good changes, push back on weak ones, and ask any new question that the reply opens. Send the next round to the same child thread with `t3_thread_send`, so the stand-in keeps its context. **Agreement** means that each question has an answer that you and the stand-in both accept, and no new question is open. Stop rounds only at agreement.
+3. **Start the stand-ins.** Start one stand-in for each grilling ticket. Start stand-ins for independent tickets in parallel. Send the brief below, then the ticket context and round 1.
+4. **Grill to agreement.** Read each reply. When a fact correction changes a decision, check it in the code. Accept good changes, push back on weak ones, and ask any new question that the reply opens. Send each round to the same child so it keeps its context. Use `t3_thread_send` for a T3 delegate or the native follow-up tool for a native child. **Agreement** means that each question has an answer that you and the stand-in both accept, and no new question is open. Stop rounds only at agreement.
 5. **Reconcile across tickets.** Two stand-ins can decide the same value in different ways, for example a retry backoff. When they do, the decision on the ticket that closed first wins, and the later resolution refers to it. When a stand-in amends a closed decision, put a short pointer comment on that closed ticket. When a stand-in finds an item that belongs to another open ticket, post that item on the other ticket as a comment.
-6. **Record each resolution.** Write the resolution comment to a file. Say that a stand-in for Greg reviewed the decision, as Greg asked. Write all tracker text in Simplified Technical English with glossary terms. Run the `resolve` command that `next` shows, with a one-line gist. It posts the comment, closes the ticket, and adds the Decisions so far line.
+6. **Record each resolution.** Write the resolution comment to a file. For grilling, name the model that reviewed the decision for Greg. Write all tracker text in Simplified Technical English with glossary terms. For one ticket, run `resolve <ticket> --map <map> --answer-file <file> --gist "<line>"`. For the whole frontier, use the `resolve` command from `next`. It posts the comment, closes the ticket, and adds the Decisions so far line.
 
-## Action: update-map
+## Action: update-map (whole frontier only)
 
 All tickets of this round are closed. Read the map body again, because other sessions can change it. Rule out of scope with `resolve --out-of-scope`. Update the fog, and add new tickets with `create-tickets`, as `wayfinder` tells. Then run the `tick --map-updated` command that `next` shows.
 
-## Action: report
+## Action: report (whole frontier only)
 
 Give Greg 2 or 3 sentences for each grilling ticket in `resolvedThisSession`. Each summary states the accepted and resolved approach. Link each ticket by its name. Then list the tickets in `leftForGreg`, `blocked`, and `claimedElsewhere`, and say which ones need Greg.
 
