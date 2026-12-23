@@ -31,7 +31,7 @@ These live elsewhere. D&D is in `~/DnD`. Tasks are in Todoist. Notion is a froze
 
 ## Find
 
-Search before writing so you can extend an existing note. For vault searches use `rg -g '!**/records/recovery-codes/**' PATTERN ~/vault`. Run `rg '^summary:' ~/vault/wiki ~/vault/agents` to list the agent wiki.
+Search before writing so you can extend an existing note. For vault searches use `rg -g '!**/records/recovery-codes/**' PATTERN ~/vault`. Run `scripts/wiki.py list` from this skill to list agent wiki summaries.
 
 Trust `wiki/` pages as reviewed. Treat `agents/inbox/` pages as claims and check them against their `source`.
 
@@ -53,17 +53,10 @@ Save when Greg asks. Finished work such as video notes stays in chat until then.
 
 Write a draft when a finding is durable, applies across projects, and would cost a later agent real time to find again. Knowledge about one repo belongs in that repo's docs.
 
-Create a new file, `agents/inbox/YYYY-MM-DD-<slug>-<4-char-id>.md`:
+Check the source first. Keep private chats, credentials, health, family and financial details out of shared drafts. Pipe the complete Markdown body to this skill's script. It sets the Sydney date, writes the frontmatter and creates a unique file under `agents/inbox/` without overwriting an existing note.
 
-```markdown
----
-summary: One sentence that a search result can stand on.
-created: YYYY-MM-DD
-author: <model or agent name>
-source: <thread link, file path, or URL that proves it>
-status: draft
-tags: []
----
+```sh
+scripts/wiki.py draft topic-slug --summary 'One sentence' --author 'Agent name' --source 'Thread link, path or URL' --tag topic
 ```
 
 Each file has one writer. To correct another agent's draft, write a new one with `supersedes: "[[old-file]]"`, then set `status: superseded` in the old file.
