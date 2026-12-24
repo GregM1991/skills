@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deepen architecture"
+  short_description: "Run an architecture panel for one change"
+policy:
+  allow_implicit_invocation: false

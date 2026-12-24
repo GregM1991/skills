@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wayfinder stand-in"
+  short_description: "Work one decision or the Wayfinder frontier"
+policy:
+  allow_implicit_invocation: false

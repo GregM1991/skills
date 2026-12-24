@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create a Podcraft episode"
+  short_description: "Generate or import an episode and verify playback"
+policy:
+  allow_implicit_invocation: false
